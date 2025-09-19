@@ -1,0 +1,43 @@
+# Crear entorno virtual
+python -m venv .venv
+
+# Activar entorno virtual (PowerShell en Windows)
+.venv\Scripts\Activate.ps1
+
+# Desactivar entorno virtual
+deactivate
+
+# (Si se dañó pip, recrear entorno)
+Remove-Item -Recurse -Force .venv
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+
+
+# Instalar librerías desde requirements.txt
+pip install -r requirements.txt
+
+# (Opcional) actualizar pip si hace falta
+python -m pip install --upgrade pip
+
+
+# Ejecutar todos los tests (forma recomendada para evitar errores de path)
+python -m pytest -q
+
+# Ejecutar todos los tests + medir cobertura
+coverage run -m pytest
+coverage report -m
+
+# Ejecutar los tests de propiedad (Hypothesis, opcional)
+pytest -q -m property
+
+# Ejecutar todo menos los de propiedad
+pytest -q -m "not property"
+
+# Revisar estilo
+ruff check .
+
+# Corregir estilo automáticamente
+ruff check . --fix
+
+# Medir complejidad ciclomática
+radon cc -s -a src
